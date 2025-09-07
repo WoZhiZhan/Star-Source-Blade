@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "slashblade:shaped_blade",
   "pattern": [
     " 0 ",
     "010",

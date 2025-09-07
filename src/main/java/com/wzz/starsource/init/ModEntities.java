@@ -4,6 +4,7 @@ import com.wzz.starsource.ModMain;
 import com.wzz.starsource.entity.EntityDyingDimension;
 import com.wzz.starsource.entity.EntityMovingDrive;
 import com.wzz.starsource.entity.EntitySuperDimension;
+import com.wzz.starsource.entity.EntityTrackingStormSwords;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.fml.common.Mod;
@@ -32,9 +33,9 @@ public class ModEntities {
                             EntityDyingDimension::new, MobCategory.MISC)
                     .sized(2.0F, 2.0F)
                     .build("dying_dimension"));
-    public static final RegistryObject<EntityType<EntityMovingDrive>> TRACKING_STORM_SWORDS =
+    public static final RegistryObject<EntityType<EntityTrackingStormSwords>> TRACKING_STORM_SWORDS =
             REGISTRY.register("tracking_storm_swords", () ->
-                    EntityType.Builder.<EntityMovingDrive>of(EntityMovingDrive::new, MobCategory.MISC)
+                    EntityType.Builder.<EntityTrackingStormSwords>of(EntityTrackingStormSwords::new, MobCategory.MISC)
                             .sized(0.5F, 0.5F)
                             .clientTrackingRange(4)
                             .updateInterval(20)

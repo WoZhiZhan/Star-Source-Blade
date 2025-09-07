@@ -10,6 +10,7 @@
       "item": "minecraft:ice"
     },
     "1": {
+      "type": "slashblade:blade",
       "item": "starsource:ultimately_astral_shadow_blade"
     }
   },

@@ -1,5 +1,5 @@
 {
-  "type": "slashblade:shaped_blade",
+  "type": "minecraft:crafting_shaped",
   "ingredients": [
     { "item": "starsource:astral_shadow_blade" },
     { "item": "starsource:spark_blade" },

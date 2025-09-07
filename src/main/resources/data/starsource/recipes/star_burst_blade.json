@@ -10,6 +10,7 @@
       "item": "minecraft:diamond_sword"
     },
     "1": {
+      "type": "slashblade:blade",
       "item": "starsource:astral_shadow_blade"
     },
     "2": {

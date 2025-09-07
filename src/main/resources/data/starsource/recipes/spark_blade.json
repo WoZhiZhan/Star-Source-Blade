@@ -10,6 +10,7 @@
       "item": "minecraft:lava_bucket"
     },
     "1": {
+      "type": "slashblade:blade",
       "item": "starsource:star_burst_blade"
     }
   },

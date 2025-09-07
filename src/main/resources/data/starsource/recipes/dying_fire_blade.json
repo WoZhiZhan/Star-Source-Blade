@@ -10,6 +10,7 @@
       "item": "minecraft:redstone_block"
     },
     "1": {
+      "type": "slashblade:blade",
       "item": "starsource:spark_blade"
     },
     "2": {

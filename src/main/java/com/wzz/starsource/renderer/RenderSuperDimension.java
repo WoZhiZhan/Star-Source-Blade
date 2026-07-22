@@ -62,33 +62,34 @@ public class RenderSuperDimension extends EntityRenderer<EntitySuperDimension> {
     @Override
     public void render(EntitySuperDimension entity, float entityYaw, float partialTick,
                       PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-
-        if (model == null) {
-            if (MODEL_LOCATION != null) {
-                model = new WavefrontObject(MODEL_LOCATION);
+        try {
+            if (model == null) {
+                if (MODEL_LOCATION != null) {
+                    model = new WavefrontObject(MODEL_LOCATION);
+                }
             }
-        }
-        poseStack.pushPose();
-        int color = entity.getColor();
-        int lifetime = entity.getLifeTime();
-        int seed = entity.getPersistentData().getInt("seed");
-        double deathTime = (double) lifetime;
-        double remainingTime = Math.max(0, lifetime - entity.tickCount - partialTick);
-        double baseAlpha = Math.sin(Math.PI / 2 * Math.min(1.0, remainingTime / deathTime));
-        RandomSource random = RandomSource.create(seed);
-        List<Integer> colors = Arrays.asList(0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0xFF00FF, 0x00FFFF);
-        if (color == 3355647) {
-            color = colors.get(random.nextInt(colors.size()));
-        }
-        float rotParTicks = 200.0F;
-        float rotation = (entity.tickCount % rotParTicks / rotParTicks * 360.0F) +
-                        (partialTick * (360.0F / rotParTicks));
-        float scale = scale(entity);
-        poseStack.scale(scale, scale, scale);
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
-        renderMainBody(poseStack, bufferSource, entity, color, baseAlpha, partialTick);
-        renderWaveEffect(poseStack, bufferSource, entity, color, baseAlpha, partialTick);
-        poseStack.popPose();
+            poseStack.pushPose();
+            int color = entity.getColor();
+            int lifetime = entity.getLifeTime();
+            int seed = entity.getPersistentData().getInt("seed");
+            double deathTime = (double) lifetime;
+            double remainingTime = Math.max(0, lifetime - entity.tickCount - partialTick);
+            double baseAlpha = Math.sin(Math.PI / 2 * Math.min(1.0, remainingTime / deathTime));
+            RandomSource random = RandomSource.create(seed);
+            List<Integer> colors = Arrays.asList(0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0xFF00FF, 0x00FFFF);
+            if (color == 3355647) {
+                color = colors.get(random.nextInt(colors.size()));
+            }
+            float rotParTicks = 200.0F;
+            float rotation = (entity.tickCount % rotParTicks / rotParTicks * 360.0F) +
+                    (partialTick * (360.0F / rotParTicks));
+            float scale = scale(entity);
+            poseStack.scale(scale, scale, scale);
+            poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+            renderMainBody(poseStack, bufferSource, entity, color, baseAlpha, partialTick);
+            renderWaveEffect(poseStack, bufferSource, entity, color, baseAlpha, partialTick);
+            poseStack.popPose();
+        } catch (Throwable ignored) {}
     }
 
     public float layerScale(EntitySuperDimension superDimension, int i) {

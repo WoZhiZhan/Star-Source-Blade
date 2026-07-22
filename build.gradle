@@ -98,7 +98,7 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation fg.deobf("curse.maven:slashblade-resharped-1022428:6805075")
+    implementation fg.deobf("curse.maven:slashblade-resharped-1022428:8090912")
     //implementation fg.deobf("curse.maven:jei-238222:6600311")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
